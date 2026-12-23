@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 from typing import Any
@@ -136,7 +136,7 @@ def build_report(results_dir: Path, questions: list[Question]) -> dict[str, Any]
                 }
             )
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "questions_total": len(questions),
         "configs": configs,
         "questions": qs,
