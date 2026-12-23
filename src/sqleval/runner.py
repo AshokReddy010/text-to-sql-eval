@@ -13,7 +13,7 @@ import logging
 import re
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -106,7 +106,7 @@ def run_config(
             break
         system, user = build_prompt(q.question, variant, con)
         calls += 1
-        rec: dict[str, Any] = {"id": q.id, "hash": h, "config": config, "at": datetime.now(timezone.utc).isoformat()}
+        rec: dict[str, Any] = {"id": q.id, "hash": h, "config": config, "at": datetime.now(UTC).isoformat()}
         try:
             reply = provider.complete(system, user, gold=q.sql)
         except ProviderError as error:

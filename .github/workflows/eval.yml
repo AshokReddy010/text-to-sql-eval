@@ -1,5 +1,5 @@
 name: eval
-# Daily: run every available GitHub Models model on the benchmark (resumable, so free-tier daily quotas are
+# Daily: run the available models (Groq, or GitHub Models without a Groq key) on the benchmark (resumable, so free-tier daily quotas are
 # fine: unfinished questions are picked up the next day), rebuild the report and commit it.
 on:
   schedule:
@@ -26,8 +26,8 @@ jobs:
       # groq/auto asks Groq which chat models it serves today, so retired models drop out by themselves.
       GROQ_MODELS: groq/auto:5
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python -m pip install -e .
